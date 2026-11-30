@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeliphonPhoto</title>
+    <link type="image/png+xml" href="img/logo.png" rel="shortcut icon">
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- Шапка сайта -->
+  <header>
+    <div class="logo">
+        <img src="img/logo.png" alt="Логотип">
+        <span class="logo-text">Teliphon<br>Photo</span>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#section1">О фотографе</a></li>
+            <li><a href="#section2">Галерея</a></li>
+            <li><a href="#section3">Заказать</a></li>
+        </ul>
+    </nav>
+  </header>
+
+  <!-- Слайдер -->
+  <div class="slider-container">
+      <div class="slider">
+        <img src="img/1п.jpg" alt="кхм кхм" onclick="openFullscreenImage(this)">
+        <img src="img/2п.jpg" alt="кхм кхм" onclick="openFullscreenImage(this)">
+        <img src="img/3п.jpg" alt="кхм кхм" onclick="openFullscreenImage(this)">
+        <img src="img/4п.jpg" alt="кхм кхм" onclick="openFullscreenImage(this)">
+      </div>
+      <button class="prev-button" aria-label="Посмотреть предыдущий слайд">&lt;</button>
+      <button class="next-button" aria-label="Посмотреть следующий слайд">&gt;</button>
+      <div class="dots"></div>
+  </div>
+
+  <!-- О фотографе -->
+  <section id="section1">
+    <div class="text_o_nas">
+      <h2>О фотографе</h2>
+      <div class="about">
+        <img src="img/1ф.png" alt="Кое-кто" class="about-photo">
+        <div>
+          <p>Меня зовут Анна, и я снимаю уже более восьми лет. Для меня фотография — это способ остановить мгновение и сохранить настроение, которое невозможно описать словами.</p>
+          <p>Работаю в жанрах пейзажной, городской и портретной съёмки. Люблю естественный свет, золотой час и честные эмоции, поэтому стараюсь, чтобы на фотосессии вы чувствовали себя спокойно и естественно.</p>
+          <p>Проводила выставки в Санкт-Петербурге и Казани, сотрудничала с журналами о путешествиях. Буду рада запечатлеть ваши самые важные моменты!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Галерея -->
+  <section id="section2">
+    <h2 class="section-title">Галерея</h2>
+    <div class="column-container">
+      <div class="column">
+          <img src="img/1.jpg" alt="Закат в горах" class="pic" onclick="openFullscreenImage(this)">
+      </div>
+      <div class="column">
+          <img src="img/2.jpg" alt="Море" class="pic" onclick="openFullscreenImage(this)">
+      </div>
+      <div class="column">
+          <img src="img/3.jpg" alt="Город" class="pic" onclick="openFullscreenImage(this)">
+      </div>
+    </div>
+    <div class="column-container">
+      <div class="column">
+          <img src="img/5.jpg" alt="Портрет" class="pic" onclick="openFullscreenImage(this)">
+      </div>
+      <div class="column">
+          <img src="img/6.jpg" alt="Дорога" class="pic" onclick="openFullscreenImage(this)">
+      </div>
+      <div class="column">
+          <img src="img/7.jpg" alt="Цветок" class="pic" onclick="openFullscreenImage(this)">
+      </div>
+    </div>
+    <div class="column-container">
+      <div class="column">
+          <img src="img/8.jpg" alt="Озеро" class="pic" onclick="openFullscreenImage(this)">
+      </div>
+      <div class="column">
+          <img src="img/9.jpg" alt="Поле" class="pic" onclick="openFullscreenImage(this)">
+      </div>
+      <div class="column">
+          <img src="img/10.jpg" alt="Зима" class="pic" onclick="openFullscreenImage(this)">
+      </div>
+    </div>
+    <div id="fullscreen-container" class="hidden">
+      <span class="close-button" onclick="closeFullscreenImage()">&times;</span>
+      <img src="" alt="Полноэкранное изображение" id="fullscreen-image">
+    </div>
+  </section>
+
+  <!-- Заказать -->
+  <section id="section3">
+    <h2 class="section-title">Заказать фотосессию</h2>
+    <form class="obratnuj-zvonok" autocomplete="off" action="email.php" method="post">
+        <div class="form-zvonok">
+          <div>
+            <label>Имя <span>*</span></label>
+            <input type="text" name="name" required>
+          </div>
+          <div>
+            <label>Номер телефона <span>*</span></label>
+            <input type="tel" name="phone" required>
+          </div>
+          <div>
+            <label>Пожелания</label>
+            <input type="text" name="message">
+          </div>
+          <input class="bot-send-mail" type="submit" value="Послать заявку">
+        </div>
+    </form>
+  </section>
+
+  <!-- Подвал -->
+  <footer>
+    <div class="social-icons">
+      <a href="https://web.telegram.org/" class="social-icon" target="_blank"><img src="img/tg.png" alt="Telegram"></a>
+      <a href="https://m.vk.com/" class="social-icon" target="_blank"><img src="img/vk.png" alt="ВКонтакте"></a>
+      <a href="https://www.instagram.com/" class="social-icon" target="_blank"><img src="img/ig.png" alt="Instagram"></a>
+    </div>
+    <p class="copy">© 2026 TeliphonPhoto. Все права защищены.</p>
+  </footer>
+</body>
+</html>
