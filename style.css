@@ -1,9 +1,57 @@
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden;}
+
+:root[data-theme="dark"]{
+  --bg: #1e1e1e;
+  --bg-card: #333333;
+  --bg-bar: #1e1e1e;          /* шапка и подвал */
+  --text: #ffffff;
+  --text-muted: #aaaaaa;
+  --accent: #a7401b;
+  --accent-hover: #ff6600;
+  --input-text: #ffffff;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4efe9;
+  --bg-card: #ffffff;
+  --bg-bar: #ffffff;
+  --text: #222222;
+  --text-muted: #1f1e1e;
+  --accent: #a7401b;
+  --accent-hover: #d9531a;
+  --overlay: rgba(255, 255, 255, 0.708);
+  --input-text: #222222;
+}
+
+/* плавная смена темы */
+body, header, footer, .column, .form-zvonok input {
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+
+nav { display: flex; align-items: center; gap: 20px; }
+
+#theme-toggle {
+  background: none;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  width: 40px; height: 40px;
+  font-size: 18px;
+  cursor: pointer;
+}
+#theme-toggle:hover { background: var(--accent); }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  z-index: -1;
+}
 
 /* Стили для шапки */
 header {
-  background-color: #1e1e1e;
+  background-color: #272626;
   color: #fff;
   padding: 20px 0;
   display: flex;
@@ -12,6 +60,11 @@ header {
   gap: 20px;
   flex-wrap: wrap;
   border-bottom: 1px solid #a7401b;
+
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-left: calc(50vw - 50%);
+  padding-right: calc(50vw - 50%);
 }
 .logo { display: flex; align-items: center; }
 .logo img { width: 90px; height: 90px; margin-right: 10px; }
@@ -22,7 +75,13 @@ nav a { text-decoration: none; color: #fff; font-weight: bold; transition: color
 nav a:hover { color: #ff6600; }
 
 body {
-  background-color: #1e1e1e;
+  background-image: url("img/bg.jpg");
+  background-size: cover;        
+  background-position: center;    
+  background-repeat: no-repeat;   
+  background-attachment: fixed;    
+  background-color: #1e1e1e;      
+
   width: 85%;
   margin-left: auto;
   margin-right: auto;
@@ -91,6 +150,20 @@ footer { background-color: #1e1e1e; color: #fff; padding: 20px 0; text-align: ce
 .social-icon img { width: 36px; height: 36px; vertical-align: middle; transition: transform .3s; }
 .social-icon img:hover { transform: scale(1.2); }
 .copy { font-size: 13px; color: #aaa; }
+footer {
+  background-color: #1e1e1e;
+  color: #fff;
+  padding: 20px 0;
+  text-align: center;
+  margin-top: 40px;
+  border-top: 1px solid #a7401b;
+
+  /* на всю ширину экрана */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-left: calc(50vw - 50%);
+  padding-right: calc(50vw - 50%);
+}
 
 /* Полноэкранное изображение */
 #fullscreen-container { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,.9); z-index: 999; text-align: center; }

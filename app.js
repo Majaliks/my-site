@@ -64,12 +64,48 @@ function scrollToTop() {
   }, 15);
 }
 
+// ===== Кнопка «Вверх» =====
+const topBtn = document.getElementById('scrollToTopButton');
+if (topBtn) {
+  window.onscroll = function () {
+    topBtn.style.display = (document.documentElement.scrollTop > 20) ? 'block' : 'none';
+  };
+  topBtn.addEventListener('click', scrollToTop);
+}
+function scrollToTop() {
+  const scrollStep = -window.scrollY / 15;
+  const scrollInterval = setInterval(function () {
+    if (window.scrollY > 0) window.scrollBy(0, scrollStep);
+    else clearInterval(scrollInterval);
+  }, 15);
+}
+
 // ===== Проверка формы (простая капча) =====
-const a = Math.floor(Math.random() * 9) + 1, b = Math.floor(Math.random() * 9) + 1;
+const a = Math.floor(Math.random() * 90) + 10, b = Math.floor(Math.random() * 90) + 10;
 document.getElementById('captcha-label').innerHTML = `Сколько будет ${a} + ${b}? <span>*</span>`;
 document.querySelector('.obratnuj-zvonok').addEventListener('submit', function (e) {
   if (parseInt(document.getElementById('captcha-input').value, 10) !== a + b) {
     e.preventDefault();
-    alert('Неверный ответ на проверочный вопрос. Попробуйте ещё раз.');
+    alert('Неверный ответ. Ты глуп.');
   }
+});
+
+// ===== Переключение темы =====
+const themeBtn = document.getElementById('theme-toggle');
+const root = document.documentElement;
+
+function applyTheme(theme) {
+  root.setAttribute('data-theme', theme);
+  themeBtn.textContent = theme === 'dark' ? '🌙' : '☀️';
+  try { localStorage.setItem('theme', theme); } catch (e) {}
+}
+
+// сохранённая тема, иначе — как в настройках системы
+let saved = null;
+try { saved = localStorage.getItem('theme'); } catch (e) {}
+const systemLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+applyTheme(saved || (systemLight ? 'light' : 'dark'));
+
+themeBtn.addEventListener('click', () => {
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
 });

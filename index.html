@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TeliphonPhoto</title>
-    <link type="image/png+xml" href="img/logo.png" rel="shortcut icon">
+    <link type="image/png" href="img/logo.png" rel="shortcut icon">
     <link rel="stylesheet" href="style.css">
     <script type="text/javascript" src="app.js" defer></script>
 </head>
@@ -22,7 +22,9 @@
             <li><a href="#section2">Галерея</a></li>
             <li><a href="#section3">Заказать</a></li>
         </ul>
+        <button id="theme-toggle" aria-label="Переключить тему">🌙</button>
     </nav>
+</nav>
   </header>
 
   <!-- Слайдер -->
@@ -59,35 +61,35 @@
     <h2 class="section-title">Галерея</h2>
     <div class="column-container">
       <div class="column">
-          <img src="img/1.jpg" alt="Закат в горах" class="pic" onclick="openFullscreenImage(this)">
+          <img src="img/1.jpg" alt="1" class="pic" onclick="openFullscreenImage(this)">
       </div>
       <div class="column">
-          <img src="img/2.jpg" alt="Море" class="pic" onclick="openFullscreenImage(this)">
+          <img src="img/2.jpg" alt="2" class="pic" onclick="openFullscreenImage(this)">
       </div>
       <div class="column">
-          <img src="img/3.jpg" alt="Город" class="pic" onclick="openFullscreenImage(this)">
-      </div>
-    </div>
-    <div class="column-container">
-      <div class="column">
-          <img src="img/5.jpg" alt="Портрет" class="pic" onclick="openFullscreenImage(this)">
-      </div>
-      <div class="column">
-          <img src="img/6.jpg" alt="Дорога" class="pic" onclick="openFullscreenImage(this)">
-      </div>
-      <div class="column">
-          <img src="img/7.jpg" alt="Цветок" class="pic" onclick="openFullscreenImage(this)">
+          <img src="img/3.jpg" alt="3" class="pic" onclick="openFullscreenImage(this)">
       </div>
     </div>
     <div class="column-container">
       <div class="column">
-          <img src="img/8.jpg" alt="Озеро" class="pic" onclick="openFullscreenImage(this)">
+          <img src="img/5.jpg" alt="4" class="pic" onclick="openFullscreenImage(this)">
       </div>
       <div class="column">
-          <img src="img/9.jpg" alt="Поле" class="pic" onclick="openFullscreenImage(this)">
+          <img src="img/6.jpg" alt="6" class="pic" onclick="openFullscreenImage(this)">
       </div>
       <div class="column">
-          <img src="img/10.jpg" alt="Зима" class="pic" onclick="openFullscreenImage(this)">
+          <img src="img/7.jpg" alt="7" class="pic" onclick="openFullscreenImage(this)">
+      </div>
+    </div>
+    <div class="column-container">
+      <div class="column">
+          <img src="img/8.jpg" alt="8" class="pic" onclick="openFullscreenImage(this)">
+      </div>
+      <div class="column">
+          <img src="img/9.jpg" alt="9" class="pic" onclick="openFullscreenImage(this)">
+      </div>
+      <div class="column">
+          <img src="img/10.jpg" alt="10" class="pic" onclick="openFullscreenImage(this)">
       </div>
     </div>
     <div id="fullscreen-container" class="hidden">
@@ -113,6 +115,10 @@
             <label>Пожелания</label>
             <input type="text" name="message">
           </div>
+          <div>
+            <label id="captcha-label">Решите пример <span>*</span></label>
+            <input type="text" name="capcha" id="captcha-input" required>
+          </div>
           <input class="bot-send-mail" type="submit" value="Послать заявку">
         </div>
     </form>
@@ -121,11 +127,14 @@
   <!-- Подвал -->
   <footer>
     <div class="social-icons">
-      <a href="https://web.telegram.org/" class="social-icon" target="_blank"><img src="img/tg.png" alt="Telegram"></a>
+      <a href="https://t.me/kvodra_t" class="social-icon" target="_blank"><img src="img/tg.png" alt="Telegram"></a>
       <a href="https://m.vk.com/" class="social-icon" target="_blank"><img src="img/vk.png" alt="ВКонтакте"></a>
       <a href="https://www.instagram.com/" class="social-icon" target="_blank"><img src="img/ig.png" alt="Instagram"></a>
     </div>
     <p class="copy">© 2026 TeliphonPhoto. Все права защищены.</p>
   </footer>
+
+  <button id="scrollToTopButton"></button>
+
 </body>
 </html>
