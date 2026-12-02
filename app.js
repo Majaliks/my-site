@@ -49,19 +49,22 @@ document.getElementById('fullscreen-container').addEventListener('click', e => {
   if (e.target.id === 'fullscreen-container') closeFullscreenImage();
 });
 
-// ===== Кнопка «Вверх» =====
-window.onscroll = function () { scrollFunction(); };
-function scrollFunction() {
-  const btn = document.getElementById('scrollToTopButton');
-  btn.style.display = (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) ? 'block' : 'none';
-}
-document.getElementById('scrollToTopButton').addEventListener('click', scrollToTop);
-function scrollToTop() {
-  const scrollStep = -window.scrollY / 15;
-  const scrollInterval = setInterval(function () {
-    if (window.scrollY > 0) window.scrollBy(0, scrollStep);
-    else clearInterval(scrollInterval);
-  }, 15);
+// ===== Плавная прокрутка с настраиваемой скоростью =====
+function smoothScrollTo(targetY, duration = 400) {   // duration — время в миллисекундах
+  const startY = window.scrollY;
+  const distance = targetY - startY;
+  const startTime = performance.now();
+  const html = document.documentElement;
+  html.style.scrollBehavior = 'auto';                // отключаем замедление из CSS на время анимации
+
+  function step(now) {
+    const t = Math.min((now - startTime) / duration, 1);
+    const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    window.scrollTo(0, startY + distance * ease);
+    if (t < 1) requestAnimationFrame(step);
+    else html.style.scrollBehavior = '';
+  }
+  requestAnimationFrame(step);
 }
 
 // ===== Кнопка «Вверх» =====
@@ -70,25 +73,88 @@ if (topBtn) {
   window.onscroll = function () {
     topBtn.style.display = (document.documentElement.scrollTop > 20) ? 'block' : 'none';
   };
-  topBtn.addEventListener('click', scrollToTop);
-}
-function scrollToTop() {
-  const scrollStep = -window.scrollY / 15;
-  const scrollInterval = setInterval(function () {
-    if (window.scrollY > 0) window.scrollBy(0, scrollStep);
-    else clearInterval(scrollInterval);
-  }, 15);
+  topBtn.addEventListener('click', () => smoothScrollTo(0, 400));
 }
 
-// ===== Проверка формы (простая капча) =====
-const a = Math.floor(Math.random() * 90) + 10, b = Math.floor(Math.random() * 90) + 10;
-document.getElementById('captcha-label').innerHTML = `Сколько будет ${a} + ${b}? <span>*</span>`;
-document.querySelector('.obratnuj-zvonok').addEventListener('submit', function (e) {
-  if (parseInt(document.getElementById('captcha-input').value, 10) !== a + b) {
+// ===== Ссылки меню (О фотографе, Галерея) =====
+document.querySelectorAll('nav a[href^="#"]:not([data-open-order])').forEach(link => {
+  link.addEventListener('click', e => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
     e.preventDefault();
+    smoothScrollTo(target.getBoundingClientRect().top + window.scrollY, 400);
+  });
+});
+
+// ===== Капча и отправка формы =====
+const form = document.querySelector('.obratnuj-zvonok');
+const captchaLabel = document.getElementById('captcha-label');
+const captchaInput = document.getElementById('captcha-input');
+let a, b;
+
+function newCaptcha() {
+  a = Math.floor(Math.random() * 90) + 10;
+  b = Math.floor(Math.random() * 90) + 10;
+  captchaLabel.innerHTML = `Сколько будет ${a} + ${b}? <span>*</span>`;
+  captchaInput.value = '';
+}
+newCaptcha();
+
+form.addEventListener('submit', async function (e) {
+  e.preventDefault();
+
+  if (parseInt(captchaInput.value, 10) !== a + b) {
     alert('Неверный ответ. Ты глуп.');
+    newCaptcha();
+    return;
+  }
+
+  const btn = form.querySelector('.bot-send-mail');
+  const data = new FormData(form);
+  data.delete('capcha');            // ответ на капчу на почту не нужен
+  btn.disabled = true;
+  btn.value = 'Отправка...';
+
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/gojdovv@gmail.com', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: data
+    });
+    const result = await res.json();
+    if (!res.ok || result.success === 'false' || result.success === false) throw new Error(result.message);
+    alert('Спасибо! Заявка отправлена.');
+    form.reset();
+    newCaptcha();
+    closeModal();
+  } catch (err) {
+    alert('Не удалось отправить заявку. Попробуйте позже.');
+  } finally {
+    btn.disabled = false;
+    btn.value = 'Послать заявку';
   }
 });
+
+// ===== Окно заказа поверх сайта =====
+const modal = document.getElementById('order-modal');
+
+function openModal() {
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.documentElement.style.overflow = 'hidden';   // страница под окном не прокручивается
+  setTimeout(() => form.querySelector('input[name="name"]').focus(), 50);
+}
+function closeModal() {
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.documentElement.style.overflow = '';
+}
+document.querySelectorAll('[data-open-order]').forEach(el => {
+  el.addEventListener('click', e => { e.preventDefault(); openModal(); });
+});
+document.getElementById('modal-close').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
 // ===== Переключение темы =====
 const themeBtn = document.getElementById('theme-toggle');
